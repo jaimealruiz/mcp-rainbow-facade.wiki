@@ -22,6 +22,8 @@ This tool retrieves detailed metadata for a selected dataset, including informat
 ## Data Service Query (```query_data_service```).
 This tool enables the invocation of a data service associated with a dataset. The tool maps structured input parameters to HTTP query parameters and invokes the data service endpoint specified in the dataset metadata. The returned data is relayed to the MCP client in a structured format without further transformation.
 
+***
+
 Together, these tools provide a minimal yet functional interaction surface for evaluating MCP-based access to dataspace resources.
 
 # Mapping MCP to Dataspace APIs
