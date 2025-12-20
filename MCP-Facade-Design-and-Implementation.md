@@ -26,11 +26,11 @@ This tool enables the invocation of a data service associated with a dataset. Th
 
 Together, these tools provide a minimal yet functional interaction surface for evaluating MCP-based access to dataspace resources.
 
-# Mapping MCP to Dataspace APIs
+# 5.3. Mapping MCP to Dataspace APIs
 Each MCP tool is mapped to one or more public HTTP API endpoints exposed by the dataspace platform. The mapping logic is implemented explicitly within the facade, ensuring transparency and traceability between MCP invocations and backend interactions.
 
 Catalog-related tools rely exclusively on the dataspace’s catalog APIs, while data access operations invoke the HTTP endpoints registered in data service metadata. This mapping approach preserves the semantics of the dataspace APIs while presenting them through a uniform MCP interface tailored to LLM consumption.
 
-# Scope Limitations
+# 5.4. Scope Limitations
 Consistent with the design goals of this proof of concept, the implementation deliberately omits several core dataspace features. The facade does not perform authentication, contract negotiation, policy evaluation, or transfer coordination. These aspects are assumed to be handled by the dataspace platform in a complete deployment and are deferred to future work.
 The current implementation is therefore not intended as a production-ready access layer, but as an exploratory artifact to assess the feasibility of MCP-based interaction with dataspace infrastructures.
