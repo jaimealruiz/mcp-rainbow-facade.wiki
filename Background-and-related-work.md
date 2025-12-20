@@ -1,0 +1,23 @@
+# Dataspaces
+Dataspaces provide a decentralized framework for data sharing among multiple autonomous participants, emphasizing interoperability, trust, and data sovereignty. Unlike centralized data platforms, dataspaces enable organizations to retain control over their data while making it discoverable and accessible under well-defined conditions. Core building blocks of dataspace architectures typically include catalog services for dataset discovery, identity and trust management mechanisms, contract negotiation protocols, policy enforcement components, and controlled data transfer processes.
+
+Several initiatives have contributed to the standardization and adoption of dataspaces, particularly in the context of the European data economy. Reference architectures and technical convergence documents describe common patterns and protocols for cataloging, negotiation, and transfer, aiming to ensure interoperability across heterogeneous implementations. In practice, dataspace platforms expose rich APIs designed primarily for machine-to-machine interaction between providers and consumers.
+
+Rainbow is a representative implementation of a dataspace agent that adheres to these architectural principles. It provides a full-stack implementation covering catalog management, contract negotiation, transfer coordination, and data plane integration. Rainbow is designed as a modular and extensible system, making it a suitable reference platform for exploring new interaction paradigms while preserving compatibility with existing dataspace protocols.
+
+# Large Lenguage Models and Tool-Oriented Interaction
+Recent advances in Large Language Models have enabled their use beyond natural language generation, positioning them as orchestrators capable of interacting with external tools and services. Tool-oriented interaction frameworks allow LLMs to augment their reasoning capabilities by invoking APIs, executing functions, or retrieving structured data. This paradigm has been adopted in a wide range of applications, including data analysis, automation, and decision support systems.
+
+However, integrating LLMs with complex backend infrastructures remains challenging. Traditional APIs often expose fine-grained, domain-specific endpoints that require prior knowledge and rigid invocation patterns. From the perspective of LLM agents, such interfaces can be difficult to discover, interpret, and use reliably, especially when access involves multiple steps or protocol-specific semantics.
+
+To address these challenges, standardized abstractions for tool discovery and invocation have gained increasing attention. These abstractions aim to provide LLMs with structured, self-describing interfaces that reduce coupling to specific backend implementations and enable more flexible interaction patterns.
+
+# Model Context Protocol
+The Model Context Protocol (MCP) has been proposed as a standardized mechanism for exposing tools and resources to LLMs in a model-agnostic and implementation-independent manner. MCP defines a JSON-RPC–based interaction model in which external systems advertise available tools, their input and output schemas, and invocation semantics. LLM clients can dynamically discover these tools and invoke them as part of a reasoning process.
+
+By decoupling tool definitions from specific programming languages or execution environments, MCP enables uniform access to heterogeneous services through a common protocol. This design aligns well with the needs of LLM-based agents, which benefit from explicit schemas and predictable interaction patterns. MCP has been primarily explored in the context of local tooling, developer utilities, and application-specific integrations.
+
+# Related Work and Research Gap
+While dataspaces and LLM tool integration have both been actively studied, their intersection remains largely unexplored. Existing dataspace platforms are designed for structured protocol-driven interactions between software components, whereas LLM tooling frameworks typically target simpler service invocation scenarios. To the best of our knowledge, there is limited published work investigating how standardized LLM tool protocols such as MCP can be applied to operational dataspace infrastructures.
+
+In particular, questions remain regarding how MCP-based interfaces can be layered on top of existing dataspace platforms without modifying their internal components, and whether such an approach can provide meaningful access to dataspace resources for LLM agents. This work addresses this gap by exploring a non-intrusive integration strategy that leverages MCP as an external facade over a full-fledged dataspace implementation.
